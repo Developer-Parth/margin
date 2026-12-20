@@ -1,0 +1,14 @@
+{
+  "name": "margin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Paste your notes, get a board-style practice paper, get marked against an explicit marking scheme.",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node dev.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

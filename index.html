@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Margin — get marked like an examiner would</title>
+<meta name="description" content="Paste your notes. Get a board-style practice paper. Answer it. See exactly where marks are lost." />
+<link rel="stylesheet" href="./styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-name">Margin</span>
+  </a>
+  <nav class="topnav">
+    <a href="#how">How it works</a>
+    <a href="#paper">Build a paper</a>
+    <span class="pill" id="boardPill">DBSE / CBSE style</span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">For Class IX–XII students</p>
+    <h1>Marks are lost in the margin,<br><em>not in the answer.</em></h1>
+    <p class="lede">
+      Paste a chapter of your own notes. Margin writes a board-format paper from it,
+      then marks your answers against an explicit marking scheme and shows you the exact
+      keywords and steps each mark was waiting for.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#paper">Build a paper from my notes</a>
+      <button class="btn btn-ghost" id="sampleBtn" type="button">Use a sample chapter</button>
+    </div>
+    <dl class="stats">
+      <div><dt id="statQ">—</dt><dd>questions per paper</dd></div>
+      <div><dt>1</dt><dd>marking scheme per question</dd></div>
+      <div><dt>0</dt><dd>guesses about your score</dd></div>
+    </dl>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-no">01</span>
+        <h3>Your notes go in</h3>
+        <p>One chapter, one topic, or a summary you wrote yourself. Everything runs in your browser — your notes are never uploaded.</p>
+      </li>
+      <li>
+        <span class="step-no">02</span>
+        <h3>A paper comes out</h3>
+        <p>Questions in board format — 1, 2, 3 and 5 markers — each with the points an examiner is told to look for.</p>
+      </li>
+      <li>
+        <span class="step-no">03</span>
+        <h3>You answer, it marks</h3>
+        <p>Every answer is checked point by point against that scheme. You see the marks you earned, the ones you missed, and the words that would have earned them.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="paper" class="workspace">
+    <div class="panel" id="inputPanel">
+      <div class="panel-head">
+        <h2>1 · Your notes</h2>
+        <span class="hint" id="wordCount">0 words</span>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span>Subject</span>
+          <input id="subject" type="text" placeholder="Physics · Chapter 3" value="" />
+        </label>
+        <label class="field">
+          <span>Questions</span>
+          <select id="count">
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Target marks</span>
+          <select id="total">
+            <option value="20" selected>20</option>
+            <option value="25">25</option>
+            <option value="30">30</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="notes" spellcheck="false" placeholder="Paste your notes here. The messier the better — Margin only needs the facts you were taught."></textarea>
+      <div class="panel-foot">
+        <button class="btn btn-primary" id="buildBtn" type="button">Write my paper</button>
+        <span class="hint" id="buildHint">Runs in your browser · no sign-up · nothing is uploaded</span>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="paperPanel">
+      <div class="panel-head">
+        <h2>2 · <span id="paperTitle">Your paper</span></h2>
+        <span class="hint" id="paperMeta"></span>
+      </div>
+      <div id="questions" class="questions"></div>
+      <div class="panel-foot">
+        <button class="btn btn-primary" id="markBtn" type="button">Mark my answers</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Start over</button>
+        <span class="hint" id="markHint">Answer in your own words. Bullet points are fine.</span>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="resultPanel">
+      <div class="panel-head">
+        <h2>3 · Marked</h2>
+        <span class="hint" id="resultMeta"></span>
+      </div>
+      <div class="scorecard">
+        <div class="score-big"><span id="scoreValue">—</span><span class="score-of" id="scoreOf">/—</span></div>
+        <p id="scoreLine" class="score-line"></p>
+      </div>
+      <div id="results" class="results"></div>
+      <div class="panel-foot">
+        <button class="btn btn-ghost" id="againBtn" type="button">Answer again and remark</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="note">
+    <p><strong>What this is not.</strong> Margin is a practice tool. It is not an official paper, and the marking scheme is generated, not issued by a board. Use it to find what you forgot, not to predict a real result.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Margin · built for ForgeHacks December 2026 · <a href="https://github.com/Developer-Parth/margin" id="repoLink">source</a></p>
+</footer>
+
+<div class="toast hidden" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
